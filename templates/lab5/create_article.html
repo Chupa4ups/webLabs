@@ -5,16 +5,20 @@
 {% block main %}
     <h1>Создание статьи</h1>
 
+    {% if error %}
+        <div class="error">{{ error }}</div>
+    {% endif %}
+
     <form method="post">
         <div>
             <label>
                 Название статьи:
-                <input type="text" name="title" maxlength="50">
+                <input type="text" name="title" maxlength="50" value="{{ title or '' }}">
             </label>
         </div>
 
         <div>
-            <textarea name="article_text" rows="10" cols="60"></textarea>
+            <textarea name="article_text" rows="10" cols="60">{{ article_text or '' }}</textarea>
         </div>
 
         <div>

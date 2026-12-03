@@ -23,3 +23,9 @@
 .kb-user {
     margin-left: auto;
 }
+
+
+.error { color: red; margin: 10px 0; }
+blockquote { background: #f4f4f4; padding: 10px; border-left: 4px solid lightblue; }
+form div { margin-bottom: 10px; }
+button { padding: 5px 12px; cursor: pointer; }

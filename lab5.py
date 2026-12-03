@@ -99,6 +99,11 @@ def create():
     title = request.form.get('title')
     article_text = request.form.get('article_text')
 
+    if not title or not article_text:
+            return render_template('lab5/create_article.html',
+                                error='Заполните название и текст статьи',
+                                title=title, article_text=article_text)
+
     conn, cur = db_connect()
 
     cur.execute("SELECT * FROM users WHERE login=%s;", (login, ))
@@ -127,3 +132,68 @@ def list():
 
     db_close(conn, cur)
     return render_template('lab5/articles.html', articles=articles)
+
+
+@lab5.route('/lab5/logout')
+def logout():
+    session.pop('login', None)
+    return redirect('/lab5/login')
+
+
+@lab5.route('/lab5/edit/<int:article_id>', methods=['GET', 'POST'])
+def edit(article_id):
+    login = session.get('login')
+    if not login:
+        return redirect('/lab5/login')
+
+    conn, cur = db_connect()
+
+    cur.execute("SELECT id FROM users WHERE login=%s;", (login,))
+    user_id = cur.fetchone()['id']
+
+    cur.execute("SELECT * FROM articles WHERE id=%s AND user_id=%s;",
+                (article_id, user_id))
+    article = cur.fetchone()
+
+    if not article:
+        db_close(conn, cur)
+        return redirect('/lab5/list')
+
+    if request.method == 'GET':
+        db_close(conn, cur)
+        return render_template('lab5/edit_article.html', article=article)
+
+    title = (request.form.get('title') or '').strip()
+    article_text = (request.form.get('article_text') or '').strip()
+
+    if not title or not article_text:
+        db_close(conn, cur)
+        article['title'] = title
+        article['article_text'] = article_text
+        return render_template('lab5/edit_article.html', article=article,
+                               error='Заполните название и текст статьи')
+
+    cur.execute(
+        "UPDATE articles SET title=%s, article_text=%s WHERE id=%s AND user_id=%s;",
+        (title, article_text, article_id, user_id)
+    )
+    db_close(conn, cur)
+    return redirect('/lab5/list')
+
+
+@lab5.route('/lab5/delete/<int:article_id>', methods=['POST'])
+def delete(article_id):
+    login = session.get('login')
+    if not login:
+        return redirect('/lab5/login')
+
+    conn, cur = db_connect()
+
+    cur.execute("SELECT id FROM users WHERE login=%s;", (login,))
+    user_id = cur.fetchone()['id']
+
+    cur.execute("DELETE FROM articles WHERE id=%s AND user_id=%s;",
+                (article_id, user_id))
+
+    db_close(conn, cur)
+    return redirect('/lab5/list')
