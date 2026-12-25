@@ -18,6 +18,9 @@
         position: absolute;
         padding: 20px;
     }
+    .error-message {
+        color: red;
+    }
 </style>
 {% endblock %}
 
@@ -66,6 +69,8 @@
             Описание:
             <textarea id="description"></textarea>
         </label><br>
+
+        <div class="error-message" id="description-error"></div>
 
         <button onclick="sendFilm()">OK</button>
         <button onclick="cancel()">Отмена</button>

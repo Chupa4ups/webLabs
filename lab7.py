@@ -70,6 +70,8 @@ def put_film(id):
     if id < 0 or id >= len(films):
         return 'Фильм не найден', 404
     film = request.get_json()
+    if not film['description']:
+        return {'description': 'Заполните описание'}, 400
     films[id] = film
     return films[id]
 
@@ -77,5 +79,9 @@ def put_film(id):
 @lab7.route('/lab7/rest-api/films/', methods=['POST'])
 def add_film():
     film = request.get_json()
+
+    if not film['description']:
+        return {'description': 'Заполните описание'}, 400
+
     films.append(film)
     return str(len(films) - 1)

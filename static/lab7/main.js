@@ -57,6 +57,7 @@ function deleteFilm(id, title) {
 
 
 function showModal() {
+    document.getElementById('description-error').innerText = '';
     document.querySelector('div.modal').style.display = 'block';
 }
 
@@ -76,6 +77,7 @@ function addFilm() {
     document.getElementById('description').value = '';
     showModal();
 }
+
 
 function sendFilm() {
     const film = {
@@ -99,11 +101,21 @@ function sendFilm() {
         headers: {'Content-Type': 'application/json'},
         body: JSON.stringify(film)
     })
-    .then(function() {
-        fillFilmList();
-        hideModal();
+    .then(function(response) {
+        if (response.ok) {
+            fillFilmList();
+            hideModal();
+            return {};
+        }
+        return response.json();
+    })
+    .then(function(errors) {
+        if (errors.description) {
+            document.getElementById('description-error').innerText = errors.description;
+        }
     });
 }
+
 
 
 function editFilm(id) {
