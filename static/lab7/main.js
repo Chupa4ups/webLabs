@@ -21,6 +21,9 @@ function fillFilmList() {
 
             let editButton = document.createElement('button');
             editButton.innerText = 'редактировать';
+            editButton.onclick = function() {
+                editFilm(i);
+            };
 
             let delButton = document.createElement('button');
             delButton.innerText = 'удалить';
@@ -82,8 +85,14 @@ function sendFilm() {
         description: document.getElementById('description').value
     };
 
-    const url = '/lab7/rest-api/films/';
-    const method = 'POST';
+    const id = document.getElementById('id').value;
+    let url = '/lab7/rest-api/films/';
+    let method = 'POST';
+
+    if (id != '') {
+        url += id;
+        method = 'PUT';
+    }
 
     fetch(url, {
         method: method,
@@ -93,5 +102,21 @@ function sendFilm() {
     .then(function() {
         fillFilmList();
         hideModal();
+    });
+}
+
+
+function editFilm(id) {
+    fetch(`/lab7/rest-api/films/${id}`)
+    .then(function(response) {
+        return response.json();
+    })
+    .then(function(film) {
+        document.getElementById('id').value = id;
+        document.getElementById('title').value = film.title;
+        document.getElementById('title-ru').value = film.title_ru;
+        document.getElementById('year').value = film.year;
+        document.getElementById('description').value = film.description;
+        showModal();
     });
 }
