@@ -69,9 +69,15 @@ def del_film(id):
 def put_film(id):
     if id < 0 or id >= len(films):
         return 'Фильм не найден', 404
+
     film = request.get_json()
+
     if not film['description']:
         return {'description': 'Заполните описание'}, 400
+
+    if not film['title']:
+        film['title'] = film['title_ru']
+
     films[id] = film
     return films[id]
 
@@ -82,6 +88,9 @@ def add_film():
 
     if not film['description']:
         return {'description': 'Заполните описание'}, 400
+
+    if not film['title']:
+        film['title'] = film['title_ru']
 
     films.append(film)
     return str(len(films) - 1)

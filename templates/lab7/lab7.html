@@ -6,6 +6,28 @@
 <script src="{{ url_for('static', filename='lab7/main.js') }}"></script>
 
 <style>
+    table {
+        border-collapse: collapse;
+    }
+
+    th, td {
+        border: 1px solid gray;
+        padding: 10px;
+    }
+
+    th {
+        background-color: #eeeeee;
+    }
+
+    button {
+        margin: 4px;
+        padding: 5px 10px;
+        border: 1px solid gray;
+        border-radius: 4px;
+        background-color: #f5f5f5;
+        cursor: pointer;
+    }
+
     .modal {
         display: none;
         z-index: 100;
@@ -17,7 +39,13 @@
         margin-left: -200px;
         position: absolute;
         padding: 20px;
+        border-radius: 6px;
     }
+
+    .modal input, .modal textarea {
+        margin-bottom: 10px;
+    }
+
     .error-message {
         color: red;
     }
