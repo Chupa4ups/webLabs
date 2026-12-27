@@ -1,0 +1,159 @@
+.lab9 {
+    max-width: 1000px;
+    margin: 20px auto;
+    padding: 25px;
+    background-color: #f8faf8;
+    color: #25382d;
+    border: 1px solid #d3dfd6;
+    border-radius: 10px;
+    box-sizing: border-box;
+}
+
+.lab9 h1 {
+    color: #a52a2a;
+    text-align: center;
+}
+
+.lab9 h2 {
+    color: #24613d;
+}
+
+.lab9 p {
+    line-height: 1.5;
+}
+
+.lab9 a {
+    color: #24613d;
+    text-decoration: underline;
+}
+
+.lab9 li {
+    margin-bottom: 6px;
+}
+
+.lab9 table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+}
+
+.lab9 th,
+.lab9 td {
+    border: 1px solid #ccc;
+    padding: 12px;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.lab9 th {
+    background-color: #24613d;
+    color: white;
+}
+
+.lab9 td {
+    background-color: white;
+}
+
+.lab9 button {
+    padding: 8px 14px;
+    margin: 3px;
+    background-color: #24613d;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.lab9 button:hover {
+    background-color: #17452a;
+}
+
+.lab9 .delete-button {
+    background-color: #a52a2a;
+}
+
+.lab9 .delete-button:hover {
+    background-color: #801f1f;
+}
+
+.lab9 .error-message {
+    color: #b22222;
+    margin: 10px 0;
+}
+
+.lab9 .table-container {
+    overflow-x: auto;
+}
+
+.lab9 .modal {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.lab9 .modal[hidden] {
+    display: none;
+}
+
+.lab9 .modal-content {
+    background-color: white;
+    padding: 25px;
+    width: 400px;
+    max-width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-sizing: border-box;
+    border-radius: 10px;
+    border-top: 6px solid #a52a2a;
+}
+
+.lab9 .form-field {
+    margin-bottom: 15px;
+}
+
+.lab9 input[type="text"],
+.lab9 input[type="number"],
+.lab9 select {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.lab9 button:focus-visible,
+.lab9 input:focus-visible,
+.lab9 select:focus-visible,
+.lab9 a:focus-visible {
+    outline: 2px solid #24613d;
+    outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+    .lab9 {
+        margin: 10px 0;
+        padding: 12px;
+    }
+
+    .lab9 h1 {
+        font-size: 24px;
+    }
+
+    .lab9 h2 {
+        font-size: 20px;
+    }
+
+    .lab9 th,
+    .lab9 td {
+        padding: 8px;
+    }
+
+    .lab9 .modal-content {
+        padding: 15px;
+    }
+}

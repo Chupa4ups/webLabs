@@ -2,8 +2,110 @@
 
 {% block lab %}Лабораторная работа 9{% endblock %}
 
-{% block main %}
-    <h1>Новогоднее задание от ИИ</h1>
+{% block script %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='lab9/style.css') }}">
+    <script src="{{ url_for('static', filename='lab9/main.js') }}" defer></script>
+{% endblock %}
 
-    <p>Здесь будет новогоднее задание от ИИ</p>
+{% block main %}
+<div class="lab9">
+
+    <h1>Новогодняя мастерская Деда Мороза</h1>
+
+    {% if current_user.is_authenticated %}
+        <p>
+            Вы вошли как: <b>{{ current_user.login }}</b>
+            | <a href="/lab8/logout">Выйти</a>
+        </p>
+    {% else %}
+        <p>
+            Вы просматриваете публичные заявки.
+            Для создания заявки необходимо
+            <a href="/lab8/login">войти</a>
+            или
+            <a href="/lab8/register/">зарегистрироваться</a>.
+        </p>
+    {% endif %}
+
+    <h2>Мастерские Деда Мороза</h2>
+
+    <ul id="workshop-list"></ul>
+
+    <h2>Заявки на подарки</h2>
+
+    {% if current_user.is_authenticated %}
+        <button type="button" onclick="addGift()">
+            Добавить заявку
+        </button>
+    {% endif %}
+
+    <div id="page-error" class="error-message"></div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Название подарка</th>
+                    <th>Мастерская</th>
+                    <th>Количество</th>
+                    <th>Публичность</th>
+                    <th>Действия</th>
+                </tr>
+            </thead>
+
+            <tbody id="gift-list"></tbody>
+        </table>
+    </div>
+
+    {% if current_user.is_authenticated %}
+        <div id="gift-modal" class="modal" hidden>
+            <div class="modal-content">
+
+                <h2 id="modal-title">Добавление заявки</h2>
+
+                <form onsubmit="sendGift(event)" novalidate>
+
+                    <input type="hidden" id="gift-id">
+
+                    <div class="form-field">
+                        <label for="gift-name">Название подарка:</label>
+
+                        <input type="text" id="gift-name">
+                    </div>
+
+                    <div class="form-field">
+                        <label for="workshop-id">Мастерская:</label>
+
+                        <select id="workshop-id"></select>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="gift-quantity">Количество:</label>
+
+                        <input type="number" id="gift-quantity"
+                               min="1" max="4" value="1">
+                    </div>
+
+                    <div class="form-field">
+                        <label>
+                            <input type="checkbox" id="gift-public">
+                            Публичная заявка
+                        </label>
+                    </div>
+
+                    <div id="form-error"
+                         class="error-message"></div>
+
+                    <button type="submit">Сохранить</button>
+
+                    <button type="button" onclick="hideModal()">
+                        Отмена
+                    </button>
+
+                </form>
+            </div>
+        </div>
+    {% endif %}
+
+</div>
 {% endblock %}
