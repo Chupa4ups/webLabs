@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block lab %}Лабораторная работа 8{% endblock %}
+
+{% block main %}
+    <h1>Редактирование статьи</h1>
+
+    <form method="post" class="lab8-form">
+        <div>
+            <label>
+                Название статьи:
+                <input type="text" name="title" maxlength="50"
+                       value="{{ article.title }}" required>
+            </label>
+        </div>
+
+        <div>
+            <textarea name="article_text" rows="10" cols="60" required>{{ article.article_text }}</textarea>
+        </div>
+
+        <div>
+            <label>
+                <input type="checkbox" name="is_public"
+                       {% if article.is_public %}checked{% endif %}>
+                Публичная статья
+            </label>
+        </div>
+
+        <button type="submit">Сохранить</button>
+        <a href="/lab8/articles/">Отмена</a>
+    </form>
+{% endblock %}

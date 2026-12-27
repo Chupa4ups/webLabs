@@ -96,3 +96,37 @@ div.menu:hover {
     margin-left: auto;
     font-weight: bold;
 }
+
+.lab8-form div {
+    margin: 10px 0;
+}
+
+.lab8-form input,
+.lab8-form textarea {
+    padding: 5px;
+}
+
+.lab8-article {
+    background-color: #e3e8ed;
+    border: 1px solid #aaa;
+    border-radius: 5px;
+    padding: 15px;
+    margin: 15px 0;
+}
+
+.lab8-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.lab8-actions a {
+    text-decoration: none;
+    color: #333;
+}
+
+.lab8-actions button,
+.lab8-form button {
+    padding: 6px 12px;
+    cursor: pointer;
+}

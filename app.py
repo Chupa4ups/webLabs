@@ -24,7 +24,7 @@ login_manager.init_app(app)
 def load_users(login_id):
     return users.query.get(int(login_id))
 
-app.secret_key = 'секретно-секретный секрет'
+app.secret_key = 'b6047e9f3af1d51b2bce04de5bfa069618166bca96c81378e77a3e1cf4f3bf36'
 
 db_name = 'vasiliy_kryukov_orm'
 db_user = 'vasiliy_kryukov_orm'
