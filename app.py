@@ -1,4 +1,7 @@
 from flask import Flask
+from flask_sqlalchemy import SQLAlchemy
+from db import db
+
 from lab1 import lab1
 from lab2 import lab2
 from lab3 import lab3
@@ -9,6 +12,19 @@ from lab7 import lab7
 from lab8 import lab8
 
 app = Flask(__name__)
+app.secret_key = 'секретно-секретный секрет'
+
+db_name = 'vasiliy_kryukov_orm'
+db_user = 'vasiliy_kryukov_orm'
+db_password = 'qwerty12345'
+host_ip = '127.0.0.1'
+host_port = 5432
+
+app.config['SQLALCHEMY_DATABASE_URI'] = \
+    f'postgresql://{db_user}:{db_password}@{host_ip}:{host_port}/{db_name}'
+
+db.init_app(app)
+
 app.register_blueprint(lab1)
 app.register_blueprint(lab2)
 app.register_blueprint(lab3)
@@ -17,10 +33,6 @@ app.register_blueprint(lab5)
 app.register_blueprint(lab6)
 app.register_blueprint(lab7)
 app.register_blueprint(lab8)
-
-
-
-app.secret_key = 'секретно-секретный секрет'
 
 
 @app.route("/")

@@ -68,3 +68,31 @@ div.menu:hover {
     background-color: #ffffff30;
     box-shadow: 0 0 15px #00000030;
 }
+
+
+.lab8-menu {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    background-color: #e3e8ed;
+    border-radius: 5px;
+}
+
+.lab8-menu a {
+    text-decoration: none;
+    color: #333;
+    background-color: white;
+    padding: 8px 15px;
+    border: 1px solid #aaa;
+    border-radius: 4px;
+}
+
+.lab8-menu a:hover {
+    background-color: #d0dce8;
+}
+
+.lab8-menu span {
+    margin-left: auto;
+    font-weight: bold;
+}
